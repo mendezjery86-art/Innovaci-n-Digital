@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovación Digital — Portafolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+
+<style>
+  /* ===== Galería de portafolio (masonry) — estilos propios ===== */
+
+  .gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 28px 0 40px;
+  }
+
+  .gallery-filter {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .gallery-filter:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  .gallery-filter.is-active {
+    background: #fff;
+    color: #111;
+    border-color: #fff;
+  }
+
+  /* Masonry con CSS columns: cada imagen conserva su proporción natural,
+     sin recortes, así banners anchos, flyers verticales y posts cuadrados
+     se ven bien todos en el mismo muro. */
+  .gallery {
+    column-count: 3;
+    column-gap: 22px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .gallery-item {
+    position: relative;
+    break-inside: avoid;
+    margin-bottom: 22px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #101014;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    cursor: zoom-in;
+    opacity: 0;
+    transform: translateY(14px);
+    animation: gallery-in 0.5s ease forwards;
+  }
+
+  .gallery-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .gallery-item .gallery-caption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 16px 16px 14px;
+    background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.35) 65%, transparent 100%);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .gallery-item:hover .gallery-caption,
+  .gallery-item:focus-visible .gallery-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .gallery-caption .tag {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 3px 10px;
+    margin-bottom: 6px;
+  }
+
+  .gallery-caption .title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #fff;
+    margin: 0;
+  }
+
+  .gallery-item.is-hidden {
+    display: none;
+  }
+
+  @keyframes gallery-in {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Columnas responsivas: menos columnas en pantallas chicas para que
+     los formatos verticales (flyers) no queden angostos ni los banners
+     se vean apretados. */
+  @media (max-width: 900px) {
+    .gallery { column-count: 2; column-gap: 16px; }
+    .gallery-item { margin-bottom: 16px; }
+  }
+
+  @media (max-width: 560px) {
+    .gallery { column-count: 1; }
+  }
+
+  /* ===== Lightbox ===== */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 6, 8, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .lightbox.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .lightbox img {
+    max-width: 100%;
+    max-height: 88vh;
+    border-radius: 10px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 22px;
+    right: 26px;
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+
+  .lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gallery-item { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+
+</head>
+
+<body>
+
+<div class="page-bg" aria-hidden="true">
+  <svg viewBox="0 0 800 800">
+    <circle class="ring ring--a" cx="400" cy="400" r="340"/>
+    <circle class="ring ring--b" cx="400" cy="400" r="250"/>
+    <circle class="ring ring--c" cx="400" cy="400" r="170"/>
+    <path class="arrow" d="M500 300 L560 240 M560 240 L560 280 M560 240 L520 240"/>
+  </svg>
+  <div class="glow"></div>
+</div>
+
+<header class="topbar">
+
+  <nav class="nav">
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link" data-nav>Home</a></li>
+      <li><a href="servicios.html" class="nav-link" data-nav>Servicios</a></li>
+      <li><a href="nosotros.html" class="nav-link" data-nav>Nosotros</a></li>
+      <li><a href="contacto.html" class="nav-link" data-nav>Contacto</a></li>
+      <li><a href="portafolio.html" class="nav-link" data-nav>Portafolio</a></li>
+    </ul>
+  </nav>
+
+  <a href="index.html" class="logo" aria-label="Innovación Digital — inicio">
+    <img src="LOGO_BLANCO.png" alt="Innovación Digital">
+  </a>
+
+</header>
+
+<main>
+
+<section>
+
+  <div class="section-head">
+    <h2 class="section-title" data-animate="letters">
+      Trabajo destacado
+    </h2>
+
+    <p class="section-sub"></p>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="gallery-filters" id="galleryFilters">
+    <button class="gallery-filter is-active" data-filter="todos">Todos</button>
+    <button class="gallery-filter" data-filter="redes">Redes sociales</button>
+    <button class="gallery-filter" data-filter="banner">Banners</button>
+  </div>
+
+  <!-- GALERÍA -->
+  <div class="gallery" id="gallery">
+
+    <figure class="gallery-item" data-category="redes" style="animation-delay:.05s">
+      <img src="img_3.jpeg" alt="Publicación para redes sociales">
+      <figcaption class="gallery-caption">
+        <span class="tag">Redes sociales</span>
+        <p class="title">Publicación 1</p>
+      </figcaption>
+    </figure>
+
+    <figure class="gallery-item" data-category="banner" style="animation-delay:.15s">
+      <img src="BANNER2.png" alt="Banner promocional">
+      <figcaption class="gallery-caption">
+        <span class="tag">Banner</span>
+        <p class="title">Banner promocional</p>
+      </figcaption>
+    </figure>
+
+    <figure class="gallery-item" data-category="redes" style="animation-delay:.1s">
+      <img src="img_2.jpeg" alt="Publicación para redes sociales">
+      <figcaption class="gallery-caption">
+        <span class="tag">Redes sociales</span>
+        <p class="title">Publicación 2</p>
+      </figcaption>
+    </figure>
+
+    <figure class="gallery-item" data-category="redes" style="animation-delay:.2s">
+      <img src="img_1.jpeg" alt="Publicación para redes sociales">
+      <figcaption class="gallery-caption">
+        <span class="tag">Redes sociales</span>
+        <p class="title">Publicación 3</p>
+      </figcaption>
+    </figure>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<footer class="footer">
+  <p>
+    © <span id="year"></span> Innovación Digital.
+    Todos los derechos reservados.
+  </p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+(function () {
+  // ---- Filtros ----
+  const filterButtons = document.querySelectorAll('.gallery-filter');
+  const items = document.querySelectorAll('.gallery-item');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+
+      const filter = btn.dataset.filter;
+      items.forEach((item) => {
+        const match = filter === 'todos' || item.dataset.category === filter;
+        item.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
+
+  // ---- Lightbox ----
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  items.forEach((item) => {
+    item.addEventListener('click', () => {
+      const src = item.querySelector('img').getAttribute('src');
+      const alt = item.querySelector('img').getAttribute('alt');
+      lightboxImg.setAttribute('src', src);
+      lightboxImg.setAttribute('alt', alt);
+      lightbox.classList.add('is-open');
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('is-open');
+  }
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Innovación Digital — Contacto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page-bg" aria-hidden="true">
+  <svg viewBox="0 0 800 800">
+    <circle class="ring ring--a" cx="400" cy="400" r="340"/>
+    <circle class="ring ring--b" cx="400" cy="400" r="250"/>
+    <circle class="ring ring--c" cx="400" cy="400" r="170"/>
+    <path class="arrow" d="M500 300 L560 240 M560 240 L560 280 M560 240 L520 240"/>
+  </svg>
+  <div class="glow"></div>
+</div>
+
+<header class="topbar">
+  <nav class="nav">
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link" data-nav>Home</a></li>
+      <li><a href="servicios.html" class="nav-link" data-nav>Servicios</a></li>
+      <li><a href="nosotros.html" class="nav-link" data-nav>Nosotros</a></li>
+      <li><a href="contacto.html" class="nav-link" data-nav>Contacto</a></li>
+      <li><a href="portafolio.html" class="nav-link" data-nav>Portafolio</a></li>
+
+    </ul>
+  </nav>
+  <a href="index.html" class="logo" aria-label="Innovación Digital — inicio">
+    <img src="LOGO_BLANCO.png" alt="Innovación Digital">
+  </a>
+</header>
+
+<main>
+  <section id="contacto" class="contacto" style="padding-top:180px; border-top:none;">
+    <div class="section-head">
+      <h2 class="section-title" data-animate="letters">Contacto</h2>
+      <p class="section-sub">Cuéntanos en qué estás pensando y te respondemos en menos de 48 horas. No hace falta que tengas todo definido: una idea general y el problema que quieres resolver son suficientes para empezar la conversación.</p>
+    </div>
+
+    <div class="contacto-grid">
+      <form class="contacto-form" id="contactForm" novalidate>
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+        </div>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+        </div>
+        <div class="field">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" placeholder="Cuéntanos brevemente tu proyecto" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary"><span class="btn-label">Enviar mensaje</span></button>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+
+      <div class="contacto-info">
+        <div class="info-block">
+          <span class="info-label">Correo</span>
+          <a href="mailto:hola@innovaciondigital.com">hola@innovaciondigital.com</a>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Teléfono</span>
+          <a href="tel:+520000000000">+52 000 000 0000</a>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Ubicación</span>
+          <p>Trabajo remoto — clientes en todo Ocosingo</p>
+        </div>
+        <div class="info-block">
+          <span class="info-label">Horario</span>
+          <p>Lunes a viernes, 9:00 a 17:00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>© <span id="year"></span> Innovación Digital. Todos los derechos reservados.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
